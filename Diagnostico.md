@@ -1,0 +1,38 @@
+**MAUI 10 · código 2.0.0** · [Instalação](https://github.com/afernandes/GlobalKeyboardCapture.Maui/wiki/Instalacao) · [Namespaces e tipos](https://github.com/afernandes/GlobalKeyboardCapture.Maui/wiki/API)
+
+## Localizar onde a entrada se perdeu
+
+Comece com F2 e uma janela ativa. Acrescente filtros, leitor e regras de prioridade um de cada vez.
+
+| Sintoma | Verificação | Correção provável |
+|---|---|---|
+| Tipo ou método ausente | Compare pacote e destino | Siga a [migração](https://github.com/afernandes/GlobalKeyboardCapture.Maui/wiki/Migracao) |
+| Nenhuma tecla chega | IsInitialized e PlatformViewCount após abrir a janela | Confira UseKeyboardHandling e AddKeyboardHandling |
+| Há janela, mas não há ação | IsCapturing, HandlerCount, Handlers e IsEnabled | Libere a suspensão, habilite o escopo ou registre a instância configurada |
+| Ação duplicada | Repetição, KeyUp, múltiplas páginas e assinaturas | Filtre a fase, registre uma vez e libere ao sair |
+| Handler de baixa prioridade não recebe | Handled e StopOnHandled | Revise prioridade e predicado do primeiro handler |
+| Leitor digita no campo, mas não conclui | Terminador, prefixo, pausas, tamanho bruto e Device | Teste sem filtro e ajuste o [perfil](https://github.com/afernandes/GlobalKeyboardCapture.Maui/wiki/Leitores) |
+| Símbolo divergente | Código físico, layout, Shift e teclado numérico | Compare com o [mapa da plataforma](https://github.com/afernandes/GlobalKeyboardCapture.Maui/wiki/Dispositivos) |
+| Comando falha fora do app | IsSupported, IsAttached, conflito nativo | Use o [serviço Windows](https://github.com/afernandes/GlobalKeyboardCapture.Maui/wiki/Atalhos) |
+
+### Diagnóstico temporário
+
+Ative `options.EnableDiagnostics = true` na configuração e assine `keyboard.DiagnosticEvent`. No depurador, compare `Stage` e `Reason` com `Platform`, `NormalizedKey`, códigos nativos e `Device?.Id`. Remova o assinante e desative a opção depois de reproduzir.
+
+**Privacidade** · Teclas, códigos nativos e leituras podem revelar o que o usuário digitou. Reproduza com etiquetas artificiais, evite campos sensíveis e remova identificadores dos relatos. Para acompanhar volumes, prefira contadores agregados.
+
+### Métricas
+
+Habilite `EnableMetrics` e conecte um `MeterListener` ou coletor OpenTelemetry ao medidor `GlobalKeyboardCapture.Maui`.
+
+| Instrumentos | Interpretação |
+|---|---|
+| `keyboard.events.received`, `.dispatched`, `.ignored`, `.repeated` | Volume de entrada e decisões de entrega. O prefixo comum é `keyboard.events`. |
+| `keyboard.handlers.invocations`, `.errors` | Chamadas e falhas de handlers. Uma tecla pode alcançar vários handlers. |
+| `keyboard.handlers.duration` | Duração em nanossegundos. Compare distribuições sob a mesma carga. |
+
+Ao [abrir uma issue](https://github.com/afernandes/GlobalKeyboardCapture.Maui/issues), inclua versão ou commit, SO, layout, modelo do dispositivo, foco, passos mínimos e resultado esperado e observado.
+
+---
+
+← [Referência da API](https://github.com/afernandes/GlobalKeyboardCapture.Maui/wiki/API)　 ·　 [Validação em hardware](https://github.com/afernandes/GlobalKeyboardCapture.Maui/wiki/Validacao) →

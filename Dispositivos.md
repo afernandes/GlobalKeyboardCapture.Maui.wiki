@@ -1,0 +1,40 @@
+**MAUI 10 · código 2.0.0** · [Instalação](https://github.com/afernandes/GlobalKeyboardCapture.Maui/wiki/Instalacao) · [Namespaces e tipos](https://github.com/afernandes/GlobalKeyboardCapture.Maui/wiki/API)
+
+## Separar leitor e teclado
+
+Use `KeyboardDeviceFilter` no escopo para restringir todo o grupo ou no registro para restringir uma ação. Os critérios dos dois filtros precisam ser satisfeitos ao mesmo tempo.
+
+```csharp
+static IKeyboardCaptureScope OpenScanner(
+    IKeyHandlerService keyboard, BarcodeHandler scanner, int deviceId)
+{
+    var external = new KeyboardDeviceFilter(
+        isExternal: true, platform: KeyboardPlatform.Android);
+    var scope = keyboard.CreateScope(external, "Leitor externo");
+    scope.RegisterHandler(scanner, new KeyboardDeviceFilter(deviceId: deviceId));
+    return scope;
+}
+```
+
+1. Observe uma leitura sintética com [diagnóstico](https://github.com/afernandes/GlobalKeyboardCapture.Maui/wiki/Diagnostico) sem filtro.
+2. Confira `Device?.Id`, origem externa ou virtual e descritor. O Android costuma fornecer mais detalhes. A comparação de `Descriptor` ignora maiúsculas e minúsculas.
+3. Aplique o filtro e teste também o teclado interno. Desconecte e reconecte o leitor antes de assumir que o ID persiste.
+
+Se `Device` for nulo, um critério de dispositivo rejeita o evento. Filtrar apenas por `Platform` continua possível. IDs e descritores ajudam no roteamento, mas não autenticam o equipamento.
+
+## Posição física e símbolo no Apple
+
+`NativeKeyCode` indica a posição USB HID. O mapa padrão de símbolos segue o layout americano. Para ABNT2 ou ISO, o aplicativo pode fornecer um `IKeyboardLayoutTranslator`.
+
+```text
+UIKit UIPress.Key → código + modificadores + texto → cache
+GCKeyboard → consulta ao cache → caractere traduzido ou mapa US
+```
+
+Compartilhe uma instância de `KeyboardLayoutTranslationCache` entre o coletor UIKit e `options.KeyboardLayoutTranslator`. O coletor chama `SetTranslation` e não deve emitir um segundo evento. Limpe o cache com `Clear()` ao mudar de layout. Se o responder não observar a posição ou a tradução não representar um único caractere válido, o mapa padrão continua em uso.
+
+Compare a mesma posição com e sem Shift em dois layouts. Confira código nativo, símbolo e quantidade de eventos. Veja a [integração Apple do sample](https://github.com/afernandes/GlobalKeyboardCapture.Maui/blob/aff86dc6d5f29e1f0eaec49ff02fad8822a04d7d/docs/apple-layouts.md).
+
+---
+
+← [Plataformas](https://github.com/afernandes/GlobalKeyboardCapture.Maui/wiki/Plataformas)　 ·　 [Referência da API](https://github.com/afernandes/GlobalKeyboardCapture.Maui/wiki/API) →

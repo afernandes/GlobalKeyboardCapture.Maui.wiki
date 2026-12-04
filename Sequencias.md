@@ -1,0 +1,33 @@
+**MAUI 10 · código 2.0.0** · [Instalação](https://github.com/afernandes/GlobalKeyboardCapture.Maui/wiki/Instalacao) · [Namespaces e tipos](https://github.com/afernandes/GlobalKeyboardCapture.Maui/wiki/API)
+
+## Comandos em várias etapas
+
+Cada item da lista representa um gesto completo. O tempo padrão entre etapas é de um segundo. O exemplo cria dois comandos que começam com Ctrl+K. Registre a instância devolvida em um [escopo](https://github.com/afernandes/GlobalKeyboardCapture.Maui/wiki/Escopos) e descarte-a ao encerrar seu uso.
+
+```csharp
+static KeySequenceHandler CreateEditorCommands(Action comment, Action uncomment)
+{
+    var keys = new KeySequenceHandler(SequenceOverlapPolicy.PreferLongest);
+    keys.RegisterSequence(["Ctrl+K", "Ctrl+C"], comment);
+    keys.RegisterSequence(["Ctrl+K", "Ctrl+U"], uncomment);
+    return keys;
+}
+```
+
+### Quando um comando inteiro inicia outro
+
+Considere `A → B` e `A → B → C`. Compartilhar apenas a primeira tecla, como no editor acima, não cria essa ambiguidade.
+
+| Política | Ao completar A → B |
+|---|---|
+| `ExecuteImmediately` (padrão) | Executa a curta. C ainda pode completar a longa. |
+| `PreferLongest` | Aguarda. C completa a longa. Divergência ou expiração libera a curta. |
+| `RejectAmbiguous` | A segunda definição com prefixo estrito é rejeitada no registro. |
+
+Na DI, configure `options.SequenceOverlapPolicy`. Para indicar a próxima etapa, assine `ProgressChanged` e leia `GetProgressSnapshot()`. Encaminhe atualizações visuais à thread principal, inclusive ações adiadas por temporizador.
+
+Ao trocar de contexto, chame `CancelPendingSequences()` para limpar progresso e ações adiadas sem apagar os comandos. Descarte o token de `RegisterSequence` para remover um comando. Teste conclusão, atraso, tecla divergente e saída da tela durante a espera.
+
+---
+
+← [Atalhos e Windows global](https://github.com/afernandes/GlobalKeyboardCapture.Maui/wiki/Atalhos)　 ·　 [Leitores de códigos de barras](https://github.com/afernandes/GlobalKeyboardCapture.Maui/wiki/Leitores) →

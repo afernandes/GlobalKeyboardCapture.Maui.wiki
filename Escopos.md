@@ -1,0 +1,47 @@
+**MAUI 10 · código 2.0.0** · [Instalação](https://github.com/afernandes/GlobalKeyboardCapture.Maui/wiki/Instalacao) · [Namespaces e tipos](https://github.com/afernandes/GlobalKeyboardCapture.Maui/wiki/API)
+
+## Controlar a duração dos registros
+
+Um escopo agrupa handlers do serviço compartilhado. O nome identifica o grupo. Ele não seleciona automaticamente uma página ou janela.
+
+### Caixa com leitor e atalhos
+
+```csharp
+static IKeyboardCaptureScope OpenCheckout(
+    IKeyHandlerService keyboard, BarcodeHandler scanner, HotkeyHandler hotkeys)
+{
+    var scope = keyboard.CreateScope("Caixa");
+    scope.RegisterHandler(scanner, priority: 100);
+    scope.RegisterHandler(hotkeys, priority: 50);
+    return scope;
+}
+```
+
+Guarde o resultado em um campo da página. Em `OnAppearing`, atribua com `??=`. Em `OnDisappearing`, descarte e zere o campo. O descarte remove os registros do grupo. Assinaturas de eventos e instâncias que você criou têm vida própria.
+
+| Situação | Controle |
+|---|---|
+| Modal deve receber comandos, tela de fundo deve parar | Desabilite o escopo de fundo com `IsEnabled = false` e restaure o estado anterior ao fechar |
+| Nenhum handler comum deve agir enquanto o usuário digita | Guarde um token de `SuspendCapture()` |
+| Janela nativa gerenciada manualmente | Guarde o token de `AttachPlatformView(nativeWindow)` até o fechamento |
+| Tecla reservada pelo Windows | Gerencie o token de `IGlobalHotkeyService` separadamente |
+
+### Suspensão com liberação garantida
+
+```csharp
+static async Task WithCapturePausedAsync(IKeyHandlerService keyboard, Func<Task> edit)
+{
+    using var pause = keyboard.SuspendCapture();
+    await edit();
+}
+```
+
+Para um Entry, adquira no evento `Focused` e libere em `Unfocused` e na saída da página. Cada componente libera seu próprio token. A captura volta quando o último for descartado. `ResumeCapture()` limpa todas as suspensões, inclusive as de outros componentes.
+
+### Duas janelas
+
+O ciclo de vida padrão já anexa as views. O serviço conta referências, e o Windows acompanha o elemento de conteúdo de cada janela. Se ambas as telas mantiverem escopos ativos, coordene qual pode agir ao mudar a janela ativa. Uma suspensão do serviço afeta ambas. Abra duas janelas, feche uma e confira `PlatformViewCount` e a entrega única na sobrevivente.
+
+---
+
+← [Leitores de códigos de barras](https://github.com/afernandes/GlobalKeyboardCapture.Maui/wiki/Leitores)　 ·　 [Arquitetura e handlers](https://github.com/afernandes/GlobalKeyboardCapture.Maui/wiki/Arquitetura) →

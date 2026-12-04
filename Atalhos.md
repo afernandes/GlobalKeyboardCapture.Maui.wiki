@@ -1,0 +1,50 @@
+**MAUI 10 · código 2.0.0** · [Instalação](https://github.com/afernandes/GlobalKeyboardCapture.Maui/wiki/Instalacao) · [Namespaces e tipos](https://github.com/afernandes/GlobalKeyboardCapture.Maui/wiki/API)
+
+## Escolha o alcance do comando
+
+### Dentro do aplicativo
+
+Injete `HotkeyHandler`, registre o handler no serviço ou no escopo da tela e associe o gesto a uma ação curta. O método abaixo recebe uma ação de interface e devolve o registro do gesto. Importe `GlobalKeyboardCapture.Maui.Core.Models`, `.Handlers` e `Microsoft.Maui.ApplicationModel`.
+
+```csharp
+static IDisposable BindSave(HotkeyHandler hotkeys, Action save) =>
+    hotkeys.RegisterHotkey(
+        new KeyGesture('S', KeyModifiers.Control),
+        () => MainThread.BeginInvokeOnMainThread(save));
+```
+
+O token da ação e o registro do handler têm funções diferentes. Descartar o primeiro remove apenas Ctrl+S. Descartar o segundo tira a instância inteira do fluxo. Para inspecionar os comandos, use `RegisteredHotkeys` e `HotkeyCount`. Um token antigo não apaga uma substituição mais recente.
+
+| Entrada | Uso |
+|---|---|
+| `new KeyGesture(KeyboardKey.Escape)` | Tecla nomeada |
+| `KeyModifiers.Control \| KeyModifiers.Shift` | Combinação de modificadores em C# |
+| `"Shift+Control+S"` | Forma canônica `Ctrl+Shift+S` |
+| `Command`, `Windows`, `Return`, `Escape` | Aliases de `Win`, `Win`, `Enter`, `Esc` |
+
+A ordem de serialização é **Ctrl+Alt+Shift+Win**. Use `KeyGesture.ToString()` para persistir o gesto. Para Ctrl+K seguido de Ctrl+C, use [sequências](https://github.com/afernandes/GlobalKeyboardCapture.Maui/wiki/Sequencias).
+
+### Fora do aplicativo · Windows
+
+Injete `IGlobalHotkeyService` de `Core.Interfaces`. Tente registrar depois que houver uma janela nativa anexada. O Windows reserva a combinação via `RegisterHotKey` e entrega `WM_HOTKEY`.
+
+```csharp
+static IDisposable? BindGlobal(IGlobalHotkeyService service, Action activate)
+{
+    if (!service.IsSupported || !service.IsAttached)
+        return null;
+
+    return service.RegisterHotkey(
+        "Ctrl+Alt+G",
+        () => MainThread.BeginInvokeOnMainThread(activate),
+        suppressRepeat: true);
+}
+```
+
+Se retornar `null`, diferencie plataforma sem suporte de janela ainda indisponível. Se houver `InvalidOperationException`, confira a exceção interna e ofereça outra combinação. Guarde o token enquanto o comando estiver ativo. `ClearHotkeys()` remove todos os registros do serviço.
+
+**Teste** com outro aplicativo em primeiro plano e repita depois de descartar o token. Só o primeiro teste deve acionar o comando. Evite combinações reservadas e permita desativar o atalho.
+
+---
+
+← [Migração da 1.x](https://github.com/afernandes/GlobalKeyboardCapture.Maui/wiki/Migracao)　 ·　 [Sequências de teclas](https://github.com/afernandes/GlobalKeyboardCapture.Maui/wiki/Sequencias) →

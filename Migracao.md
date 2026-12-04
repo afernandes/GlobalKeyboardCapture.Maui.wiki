@@ -1,0 +1,30 @@
+## Da 1.0.2 para a 2.x
+
+O [pacote 1.0.2](https://www.nuget.org/packages/GlobalKeyboardCapture.Maui/1.0.2) inclui binários .NET 8 e 9. A política de manutenção 1.x do projeto concentra-se em MAUI 8. Use a [tag v1.0.2](https://github.com/afernandes/GlobalKeyboardCapture.Maui/tree/v1.0.2) para reproduzir o pacote e a [revisão MAUI 10](https://github.com/afernandes/GlobalKeyboardCapture.Maui/tree/aff86dc6d5f29e1f0eaec49ff02fad8822a04d7d) para estudar a nova API.
+
+### Se você permanece na 1.0.2
+
+Use `RegisterHotkey("F2", action)`, `RegisterHandler(handler)` e `UnregisterHandler(handler)`. Para um leitor, injete `BarcodeHandler` no lugar do handler de atalhos do [exemplo inicial](https://github.com/afernandes/GlobalKeyboardCapture.Maui/wiki/Instalacao). Assine `BarcodeScanned` uma vez no construtor, registre a instância ao entrar e remova-a ao sair. O segundo argumento do evento é o próprio texto. Configure o leitor para enviar Enter.
+
+```csharp
+builder.Services.AddKeyboardHandling(options =>
+{
+    options.BarcodeTimeout = 100;
+    options.MinBarcodeLength = 5;
+});
+```
+
+### Roteiro de atualização
+
+1. Guarde uma etiqueta sintética, os atalhos salvos e o resultado esperado como casos de regressão. Atualize os destinos do app e os workloads para MAUI 10.
+2. Remova a referência 1.x antes de adicionar a [referência 2.x](https://github.com/afernandes/GlobalKeyboardCapture.Maui/wiki/Instalacao). Recompile também bibliotecas intermediárias e implementações próprias das interfaces. Assinaturas e retornos mudaram.
+3. Substitua a remoção manual por tokens ou escopos. Mantenha `StopOnHandled = false` inicialmente. Defina prioridades antes de habilitar interrupção.
+4. Preserve os atalhos em texto existentes. Compare a forma canônica antes de regravar preferências. Adote gestos tipados em novos registros.
+5. Troque `BarcodeScanned` por `ScanCompleted` quando precisar de metadados. Evite processar a mesma leitura nos dois eventos.
+6. Repita os testes de foco, repetição, teclado numérico, navegação e leitor no equipamento real. Para voltar à versão anterior, restaure também os destinos e as dependências do aplicativo.
+
+[Histórico de mudanças](https://github.com/afernandes/GlobalKeyboardCapture.Maui/blob/aff86dc6d5f29e1f0eaec49ff02fad8822a04d7d/CHANGELOG.md)
+
+---
+
+← [Instalação e primeiro F2](https://github.com/afernandes/GlobalKeyboardCapture.Maui/wiki/Instalacao)　 ·　 [Atalhos e Windows global](https://github.com/afernandes/GlobalKeyboardCapture.Maui/wiki/Atalhos) →
