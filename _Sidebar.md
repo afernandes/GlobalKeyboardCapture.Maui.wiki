@@ -6,6 +6,7 @@
 
 ### Integração · 2.x
 
+- [Receitas para aplicações comerciais](https://github.com/afernandes/GlobalKeyboardCapture.Maui/wiki/Fluxos)
 - [Atalhos e Windows global](https://github.com/afernandes/GlobalKeyboardCapture.Maui/wiki/Atalhos)
 - [Sequências de teclas](https://github.com/afernandes/GlobalKeyboardCapture.Maui/wiki/Sequencias)
 - [Leitores de códigos de barras](https://github.com/afernandes/GlobalKeyboardCapture.Maui/wiki/Leitores)

@@ -1,4 +1,4 @@
-**MAUI 10 · código 2.0.0** · [Instalação](https://github.com/afernandes/GlobalKeyboardCapture.Maui/wiki/Instalacao) · [Namespaces e tipos](https://github.com/afernandes/GlobalKeyboardCapture.Maui/wiki/API)
+**MAUI 10 · [NuGet 2.0.0](https://www.nuget.org/packages/GlobalKeyboardCapture.Maui/2.0.0)** · [Instalação](https://github.com/afernandes/GlobalKeyboardCapture.Maui/wiki/Instalacao) · [Namespaces e tipos](https://github.com/afernandes/GlobalKeyboardCapture.Maui/wiki/API)
 
 ## Da tecla física à ação
 
@@ -11,7 +11,7 @@ Janela / Activity / GCKeyboard
                  └─ IAsyncKeyHandler → cópia → HandleKeyAsync
 ```
 
-O serviço mantém uma fotografia dos registros sob bloqueio e chama os handlers fora dele. A prioridade maior vem primeiro. Empates preservam a ordem de registro. O descarte evita novas entregas pelo registro, mas não deve ser usado como garantia de cancelamento de trabalho já iniciado.
+O serviço atualiza a lista ordenada somente quando os registros mudam e chama os handlers fora dele. A prioridade maior vem primeiro. Empates preservam a ordem de registro. O descarte evita novas entregas pelo registro, mas não deve ser usado como garantia de cancelamento de trabalho já iniciado.
 
 ### Handler síncrono
 
@@ -44,7 +44,9 @@ Registre a instância com `scope.RegisterHandler(new CancelHandler(cancel), prio
 
 Implemente `IAsyncKeyHandler` com `ShouldHandle(KeyEventArgs)` e `ValueTask HandleKeyAsync(KeyEventArgs, CancellationToken)`. O predicado ainda executa no caminho de entrada. O processamento recebe uma cópia independente. Alterar `Handled` nessa cópia não muda a propagação.
 
-Na revisão documentada, o serviço agenda trabalho com `Task.Run`. Eventos podem terminar fora de ordem. Respeite o token de cancelamento do serviço e serialize operações no consumidor se a ordem importar. Evite I/O bloqueante, reflexão, formatação e acesso direto à interface no callback. Para reservar a tecla e consultar uma API, decida no handler síncrono e encaminhe somente o comando necessário ao fluxo assíncrono do app.
+Cada registro possui uma fila serial limitada por `AsyncQueueCapacity` (256 por padrão). Registros distintos podem executar em paralelo. Quando a fila está cheia, o evento mais novo é descartado. Suspensão, remoção e descarte solicitam cancelamento e eliminam pendências. O método `KeyHandlerService.DisposeAsync()` aguarda os workers, inclusive durante remoção concorrente. Nunca o aguarde dentro do próprio worker.
+
+Evite I/O bloqueante, reflexão, formatação e acesso direto à interface no callback. Para reservar a tecla e consultar uma API, decida no handler síncrono e encaminhe somente o comando necessário ao fluxo assíncrono do app.
 
 ---
 

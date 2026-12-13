@@ -1,4 +1,4 @@
-**MAUI 10 · código 2.0.0** · [Instalação](https://github.com/afernandes/GlobalKeyboardCapture.Maui/wiki/Instalacao) · [Namespaces e tipos](https://github.com/afernandes/GlobalKeyboardCapture.Maui/wiki/API)
+**MAUI 10 · [NuGet 2.0.0](https://www.nuget.org/packages/GlobalKeyboardCapture.Maui/2.0.0)** · [Instalação](https://github.com/afernandes/GlobalKeyboardCapture.Maui/wiki/Instalacao) · [Namespaces e tipos](https://github.com/afernandes/GlobalKeyboardCapture.Maui/wiki/API)
 
 ## Escolha o alcance do comando
 
@@ -44,6 +44,12 @@ static IDisposable? BindGlobal(IGlobalHotkeyService service, Action activate)
 Se retornar `null`, diferencie plataforma sem suporte de janela ainda indisponível. Se houver `InvalidOperationException`, confira a exceção interna e ofereça outra combinação. Guarde o token enquanto o comando estiver ativo. `ClearHotkeys()` remove todos os registros do serviço.
 
 **Teste** com outro aplicativo em primeiro plano e repita depois de descartar o token. Só o primeiro teste deve acionar o comando. Evite combinações reservadas e permita desativar o atalho.
+
+### Comandos e repetição
+
+Use `RegisterCommand("F2", viewModel.SearchCommand)` para consultar CanExecute antes de consumir a tecla. Para chamar um método com CancellationToken e retorno Task, use `RegisterHotkeyAsync("F5", viewModel.RefreshAsync, KeyboardConcurrencyPolicy.IgnoreWhileRunning)`. Guarde os tokens durante a vida do comando e observe `Execution.Failed`.
+
+Consulte [as cinco políticas de execução](https://github.com/afernandes/GlobalKeyboardCapture.Maui/wiki/Fluxos). Para distinguir o Enter numérico, registre `new KeyBinding(KeyGesture.Parse("Enter"), KeyLocation.Numpad)`. Uma localização específica precede o mesmo gesto genérico.
 
 ---
 

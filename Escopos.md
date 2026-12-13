@@ -1,4 +1,4 @@
-**MAUI 10 · código 2.0.0** · [Instalação](https://github.com/afernandes/GlobalKeyboardCapture.Maui/wiki/Instalacao) · [Namespaces e tipos](https://github.com/afernandes/GlobalKeyboardCapture.Maui/wiki/API)
+**MAUI 10 · [NuGet 2.0.0](https://www.nuget.org/packages/GlobalKeyboardCapture.Maui/2.0.0)** · [Instalação](https://github.com/afernandes/GlobalKeyboardCapture.Maui/wiki/Instalacao) · [Namespaces e tipos](https://github.com/afernandes/GlobalKeyboardCapture.Maui/wiki/API)
 
 ## Controlar a duração dos registros
 
@@ -41,6 +41,10 @@ Para um Entry, adquira no evento `Focused` e libere em `Unfocused` e na saída d
 ### Duas janelas
 
 O ciclo de vida padrão já anexa as views. O serviço conta referências, e o Windows acompanha o elemento de conteúdo de cada janela. Se ambas as telas mantiverem escopos ativos, coordene qual pode agir ao mudar a janela ativa. Uma suspensão do serviço afeta ambas. Abra duas janelas, feche uma e confira `PlatformViewCount` e a entrega única na sobrevivente.
+
+### Automatizar o controle da tela
+
+Crie `KeyboardPageScope` e associe campos com `IgnoreWhileFocused`. Use `isolateWindow: true` em páginas com janela nativa conectada no Windows ou Android. A captura Apple é compartilhada. Confira [o exemplo de página e as políticas de foco](https://github.com/afernandes/GlobalKeyboardCapture.Maui/wiki/Fluxos).
 
 ---
 

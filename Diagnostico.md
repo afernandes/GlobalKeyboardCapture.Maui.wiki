@@ -1,4 +1,4 @@
-**MAUI 10 · código 2.0.0** · [Instalação](https://github.com/afernandes/GlobalKeyboardCapture.Maui/wiki/Instalacao) · [Namespaces e tipos](https://github.com/afernandes/GlobalKeyboardCapture.Maui/wiki/API)
+**MAUI 10 · [NuGet 2.0.0](https://www.nuget.org/packages/GlobalKeyboardCapture.Maui/2.0.0)** · [Instalação](https://github.com/afernandes/GlobalKeyboardCapture.Maui/wiki/Instalacao) · [Namespaces e tipos](https://github.com/afernandes/GlobalKeyboardCapture.Maui/wiki/API)
 
 ## Localizar onde a entrada se perdeu
 
@@ -17,7 +17,7 @@ Comece com F2 e uma janela ativa. Acrescente filtros, leitor e regras de priorid
 
 ### Diagnóstico temporário
 
-Ative `options.EnableDiagnostics = true` na configuração e assine `keyboard.DiagnosticEvent`. No depurador, compare `Stage` e `Reason` com `Platform`, `NormalizedKey`, códigos nativos e `Device?.Id`. Remova o assinante e desative a opção depois de reproduzir.
+Ative `options.EnableDiagnostics = true` na configuração e assine `keyboard.DiagnosticEvent`. Confira `Stage`, `Reason` e `Platform`. A configuração padrão oculta o gesto, códigos nativos, flags e dispositivo. Use `IncludeSensitiveDiagnosticData = true` somente com consentimento e dados sintéticos em ambiente controlado. Remova o assinante e desative a opção depois de reproduzir.
 
 **Privacidade** · Teclas, códigos nativos e leituras podem revelar o que o usuário digitou. Reproduza com etiquetas artificiais, evite campos sensíveis e remova identificadores dos relatos. Para acompanhar volumes, prefira contadores agregados.
 
@@ -30,6 +30,9 @@ Habilite `EnableMetrics` e conecte um `MeterListener` ou coletor OpenTelemetry a
 | `keyboard.events.received`, `.dispatched`, `.ignored`, `.repeated` | Volume de entrada e decisões de entrega. O prefixo comum é `keyboard.events`. |
 | `keyboard.handlers.invocations`, `.errors` | Chamadas e falhas de handlers. Uma tecla pode alcançar vários handlers. |
 | `keyboard.handlers.duration` | Duração em nanossegundos. Compare distribuições sob a mesma carga. |
+| `keyboard.actions.duration`, `keyboard.actions.errors` | Duração e erros de callbacks instrumentados pelo dispatcher. |
+
+O `KeyboardRecorder` mantém dados em memória e omite o conteúdo por padrão. Replay exige captura explícita com `includeContent: true`. A reprodução envia eventos a um handler, sem injetar teclas no sistema. Limpe a gravação após o teste.
 
 Ao [abrir uma issue](https://github.com/afernandes/GlobalKeyboardCapture.Maui/issues), inclua versão ou commit, SO, layout, modelo do dispositivo, foco, passos mínimos e resultado esperado e observado.
 

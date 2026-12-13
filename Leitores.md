@@ -1,4 +1,4 @@
-**MAUI 10 · código 2.0.0** · [Instalação](https://github.com/afernandes/GlobalKeyboardCapture.Maui/wiki/Instalacao) · [Namespaces e tipos](https://github.com/afernandes/GlobalKeyboardCapture.Maui/wiki/API)
+**MAUI 10 · [NuGet 2.0.0](https://www.nuget.org/packages/GlobalKeyboardCapture.Maui/2.0.0)** · [Instalação](https://github.com/afernandes/GlobalKeyboardCapture.Maui/wiki/Instalacao) · [Namespaces e tipos](https://github.com/afernandes/GlobalKeyboardCapture.Maui/wiki/API)
 
 ## Receber uma etiqueta sem depender de um Entry
 
@@ -25,7 +25,7 @@ builder.Services.AddKeyboardHandling(options =>
 });
 ```
 
-Injete `BarcodeHandler`. No construtor da [página de exemplo](https://github.com/afernandes/GlobalKeyboardCapture.Maui/wiki/Instalacao), assine o evento uma vez. Ao entrar, registre essa mesma instância no [escopo](https://github.com/afernandes/GlobalKeyboardCapture.Maui/wiki/Escopos) com prioridade 100.
+Para uma tela, prefira `factory.CreateBarcodeHandler()` de `KeyboardHandlerFactory` e descarte a instância ao encerrar o proprietário. No construtor da [página de exemplo](https://github.com/afernandes/GlobalKeyboardCapture.Maui/wiki/Instalacao), assine o evento uma vez. Ao entrar, registre essa mesma instância no [escopo](https://github.com/afernandes/GlobalKeyboardCapture.Maui/wiki/Escopos) com prioridade 100.
 
 ```csharp
 scanner.ScanCompleted += (_, scan) =>
@@ -56,7 +56,17 @@ O handler copia os perfis na construção. Para alterar a configuração, recrie
 
 **Atenção ao foco.** O handler pode marcar o terminador aceito como tratado. Os caracteres anteriores já podem ter chegado ao campo ativo. A velocidade sozinha não identifica um leitor. Valide formato, tamanho exato, dígito verificador e duplicidade na aplicação. O perfil não garante que o texto seja numérico.
 
-Teste também sem prefixo, sem Enter, com pausa longa, excesso de caracteres e duas leituras seguidas. Um buffer reiniciado pode receber o restante da entrada. Use dados sintéticos e confira o [roteamento](https://github.com/afernandes/GlobalKeyboardCapture.Maui/wiki/Dispositivos).
+Teste também sem prefixo, sem Enter, com pausa longa, excesso de caracteres e duas leituras seguidas. Após excesso de tamanho, o restante é descartado até o próximo terminador, expiração ou reset. Use dados sintéticos e confira o [roteamento](https://github.com/afernandes/GlobalKeyboardCapture.Maui/wiki/Dispositivos).
+
+### Delimitadores e rejeições
+
+Escolha `StartCharacter` com `EndDelimiter` para STX/ETX ou CRLF. Para etiquetas de comprimento fixo, use `FixedLength` e remova o Enter padrão se necessário. A comparação de caracteres considera o texto do layout. O evento `ScanRejected` informa janela, perfil e motivo, sem revelar o código. Consulte [exemplos e limites](https://github.com/afernandes/GlobalKeyboardCapture.Maui/wiki/Fluxos).
+
+Cada perfil mantém buffers separados por plataforma, janela, dispositivo e conexão. O limite de 64 sessões é por handler. Entre perfis que aceitam o mesmo término, vence o primeiro válido.
+
+### Intervalos no Android
+
+Com o relógio padrão, a biblioteca usa o instante nativo de cada tecla para calcular a velocidade do leitor. Atrasos na fila da interface não devem ser confundidos com uma pausa na entrada. Em replay ou com relógio personalizado, o scanner usa o instante de processamento.
 
 ---
 

@@ -1,6 +1,6 @@
 ## Da 1.0.2 para a 2.x
 
-O [pacote 1.0.2](https://www.nuget.org/packages/GlobalKeyboardCapture.Maui/1.0.2) inclui binários .NET 8 e 9. A política de manutenção 1.x do projeto concentra-se em MAUI 8. Use a [tag v1.0.2](https://github.com/afernandes/GlobalKeyboardCapture.Maui/tree/v1.0.2) para reproduzir o pacote e a [revisão MAUI 10](https://github.com/afernandes/GlobalKeyboardCapture.Maui/tree/aff86dc6d5f29e1f0eaec49ff02fad8822a04d7d) para estudar a nova API.
+O [pacote 1.0.2](https://www.nuget.org/packages/GlobalKeyboardCapture.Maui/1.0.2) inclui binários .NET 8 e 9. A política de manutenção 1.x do projeto concentra-se em MAUI 8. Use a [tag v1.0.2](https://github.com/afernandes/GlobalKeyboardCapture.Maui/tree/v1.0.2) para reproduzir o pacote e a [revisão MAUI 10](https://github.com/afernandes/GlobalKeyboardCapture.Maui/tree/v2.0.0) para estudar a nova API.
 
 ### Se você permanece na 1.0.2
 
@@ -23,7 +23,11 @@ builder.Services.AddKeyboardHandling(options =>
 5. Troque `BarcodeScanned` por `ScanCompleted` quando precisar de metadados. Evite processar a mesma leitura nos dois eventos.
 6. Repita os testes de foco, repetição, teclado numérico, navegação e leitor no equipamento real. Para voltar à versão anterior, restaure também os destinos e as dependências do aplicativo.
 
-[Histórico de mudanças](https://github.com/afernandes/GlobalKeyboardCapture.Maui/blob/aff86dc6d5f29e1f0eaec49ff02fad8822a04d7d/CHANGELOG.md)
+[Histórico de mudanças](https://github.com/afernandes/GlobalKeyboardCapture.Maui/blob/v2.0.0/CHANGELOG.md)
+
+### Antes de ativar a captura na versão 2.0.0
+
+Instale o [pacote 2.0.0](https://www.nuget.org/packages/GlobalKeyboardCapture.Maui/2.0.0) no aplicativo MAUI 10. Confira `IsCapturing` após a conexão da janela. O diagnóstico omite conteúdo por padrão. Ao migrar operações em segundo plano, dimensione a fila serial limitada de cada registro e teste seu comportamento quando estiver cheia.
 
 ---
 

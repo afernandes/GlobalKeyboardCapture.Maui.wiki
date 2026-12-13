@@ -1,4 +1,4 @@
-**MAUI 10 · código 2.0.0** · [Instalação](https://github.com/afernandes/GlobalKeyboardCapture.Maui/wiki/Instalacao) · [Namespaces e tipos](https://github.com/afernandes/GlobalKeyboardCapture.Maui/wiki/API)
+**MAUI 10 · [NuGet 2.0.0](https://www.nuget.org/packages/GlobalKeyboardCapture.Maui/2.0.0)** · [Instalação](https://github.com/afernandes/GlobalKeyboardCapture.Maui/wiki/Instalacao) · [Namespaces e tipos](https://github.com/afernandes/GlobalKeyboardCapture.Maui/wiki/API)
 
 ## Separar leitor e teclado
 
@@ -33,7 +33,11 @@ GCKeyboard → consulta ao cache → caractere traduzido ou mapa US
 
 Compartilhe uma instância de `KeyboardLayoutTranslationCache` entre o coletor UIKit e `options.KeyboardLayoutTranslator`. O coletor chama `SetTranslation` e não deve emitir um segundo evento. Limpe o cache com `Clear()` ao mudar de layout. Se o responder não observar a posição ou a tradução não representar um único caractere válido, o mapa padrão continua em uso.
 
-Compare a mesma posição com e sem Shift em dois layouts. Confira código nativo, símbolo e quantidade de eventos. Veja a [integração Apple do sample](https://github.com/afernandes/GlobalKeyboardCapture.Maui/blob/aff86dc6d5f29e1f0eaec49ff02fad8822a04d7d/docs/apple-layouts.md).
+Compare a mesma posição com e sem Shift em dois layouts. Confira código nativo, símbolo e quantidade de eventos. Veja a [integração Apple do sample](https://github.com/afernandes/GlobalKeyboardCapture.Maui/blob/v2.0.0/docs/apple-layouts.md).
+
+### Acompanhar reconexões
+
+Injete `IKeyboardDeviceService` do namespace `GlobalKeyboardCapture.Maui.Core.Execution`. Verifique `IsSupported` antes de consultar `Devices`. No Android, os eventos `DeviceConnected`, `DeviceDisconnected` e `DeviceChanged` acompanham o inventário. Remova as assinaturas ao encerrar a tela. `ConnectionId` diferencia reconexões com o mesmo ID numérico. Nas demais plataformas o inventário permanece vazio.
 
 ---
 
