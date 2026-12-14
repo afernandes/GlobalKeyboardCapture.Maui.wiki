@@ -1,6 +1,6 @@
 ## Captura por tela, comandos e protocolos
 
-Exemplos para o [pacote 2.0.0](https://www.nuget.org/packages/GlobalKeyboardCapture.Maui/2.0.0) em .NET MAUI 10. Configure o pipeline com `.UseKeyboardHandling()` e `.AddKeyboardHandling(...)`. Os exemplos usam os namespaces `GlobalKeyboardCapture.Maui.Configuration`, `GlobalKeyboardCapture.Maui.Core.Execution` e `GlobalKeyboardCapture.Maui.Handlers`.
+Exemplos para o [pacote 2.1.0](https://www.nuget.org/packages/GlobalKeyboardCapture.Maui/2.1.0) em .NET MAUI 10. Configure o pipeline com `.UseKeyboardHandling()` e `.AddKeyboardHandling(...)`. Os exemplos usam os namespaces `GlobalKeyboardCapture.Maui.Configuration`, `GlobalKeyboardCapture.Maui.Core.Execution` e `GlobalKeyboardCapture.Maui.Handlers`.
 
 ## Telas, foco e janelas
 
@@ -19,6 +19,28 @@ O escopo acompanha Appearing, Disappearing e descarregamento. O controle manual 
 No Windows e Android, use `isolateWindow: true` quando a página já tiver uma janela conectada. Também é possível usar `service.CreateScope(KeyboardPageScope.ForWindow(window), "Checkout")`. Recrie esse filtro quando a janela nativa for substituída. A identidade é local ao processo. Apple usa uma origem compartilhada e recusa o filtro explícito por janela.
 
 O filtro global `options.FocusPolicy` aceita `Always` (padrão), `IgnoreTextInput` e `IgnorePasswordInput`. Windows reconhece TextBox, RichEditBox e PasswordBox. Android verifica EditText. Foco desconhecido passa pelo filtro. Controles personalizados, WebView e o teclado coalescido Apple podem não informar a categoria. Para dados sensíveis, suspenda a captura explicitamente e mantenha o diagnóstico de conteúdo desativado. Atalhos globais do Windows são independentes desse filtro.
+
+### Interrupção por foco
+
+Configure a política no registro já existente de serviços. Os dois enums estão em `GlobalKeyboardCapture.Maui.Core.Execution`.
+
+```csharp
+builder.Services.AddKeyboardHandling(options =>
+{
+    options.FocusPolicy = KeyboardFocusPolicy.IgnorePasswordInput;
+    options.FocusInterruption = FocusInterruptionPolicy.ResetPartialInput;
+});
+```
+
+Considere um leitor com tamanho mínimo de três caracteres e sem expiração durante o exemplo. O leitor envia `123`, ocorre uma tecla ignorada no campo de senha da mesma origem e o leitor envia `456` seguido de Enter.
+
+| Política | Código entregue |
+| --- | --- |
+| `Preserve` (padrão) | `123456` |
+| `ResetPartialInput` | `456` |
+
+A interrupção exige um evento que o filtro de foco rejeite. Apenas mudar o foco não dispara a limpeza. A classificação depende da plataforma. Leituras parciais de outros dispositivos são preservadas. A política também descarta sequências incompletas da mesma origem.
+
 
 ## Comandos e concorrência
 

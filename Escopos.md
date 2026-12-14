@@ -1,4 +1,4 @@
-**MAUI 10 · [NuGet 2.0.0](https://www.nuget.org/packages/GlobalKeyboardCapture.Maui/2.0.0)** · [Instalação](https://github.com/afernandes/GlobalKeyboardCapture.Maui/wiki/Instalacao) · [Namespaces e tipos](https://github.com/afernandes/GlobalKeyboardCapture.Maui/wiki/API)
+**MAUI 10 · [NuGet 2.1.0](https://www.nuget.org/packages/GlobalKeyboardCapture.Maui/2.1.0)** · [Instalação](https://github.com/afernandes/GlobalKeyboardCapture.Maui/wiki/Instalacao) · [Namespaces e tipos](https://github.com/afernandes/GlobalKeyboardCapture.Maui/wiki/API)
 
 ## Controlar a duração dos registros
 
@@ -45,6 +45,10 @@ O ciclo de vida padrão já anexa as views. O serviço conta referências, e o W
 ### Automatizar o controle da tela
 
 Crie `KeyboardPageScope` e associe campos com `IgnoreWhileFocused`. Use `isolateWindow: true` em páginas com janela nativa conectada no Windows ou Android. A captura Apple é compartilhada. Confira [o exemplo de página e as políticas de foco](https://github.com/afernandes/GlobalKeyboardCapture.Maui/wiki/Fluxos).
+
+### Fechamento e reabertura
+
+Quando a última referência a uma janela identificada é liberada, ações pendentes dessa janela perdem a validade. Reabrir a janela não recupera essas ações. Operações já iniciadas precisam observar o `CancellationToken`. Em eventos sem identificação de janela, o cancelamento ocorre ao liberar a última referência da aplicação.
 
 ---
 

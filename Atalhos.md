@@ -1,4 +1,4 @@
-**MAUI 10 · [NuGet 2.0.0](https://www.nuget.org/packages/GlobalKeyboardCapture.Maui/2.0.0)** · [Instalação](https://github.com/afernandes/GlobalKeyboardCapture.Maui/wiki/Instalacao) · [Namespaces e tipos](https://github.com/afernandes/GlobalKeyboardCapture.Maui/wiki/API)
+**MAUI 10 · [NuGet 2.1.0](https://www.nuget.org/packages/GlobalKeyboardCapture.Maui/2.1.0)** · [Instalação](https://github.com/afernandes/GlobalKeyboardCapture.Maui/wiki/Instalacao) · [Namespaces e tipos](https://github.com/afernandes/GlobalKeyboardCapture.Maui/wiki/API)
 
 ## Escolha o alcance do comando
 
@@ -50,6 +50,10 @@ Se retornar `null`, diferencie plataforma sem suporte de janela ainda indisponí
 Use `RegisterCommand("F2", viewModel.SearchCommand)` para consultar CanExecute antes de consumir a tecla. Para chamar um método com CancellationToken e retorno Task, use `RegisterHotkeyAsync("F5", viewModel.RefreshAsync, KeyboardConcurrencyPolicy.IgnoreWhileRunning)`. Guarde os tokens durante a vida do comando e observe `Execution.Failed`.
 
 Consulte [as cinco políticas de execução](https://github.com/afernandes/GlobalKeyboardCapture.Maui/wiki/Fluxos). Para distinguir o Enter numérico, registre `new KeyBinding(KeyGesture.Parse("Enter"), KeyLocation.Numpad)`. Uma localização específica precede o mesmo gesto genérico.
+
+### Falha ao reagendar
+
+Em `Queue` e `KeepLatest`, se o dispatcher rejeitar o reagendamento, o handler descarta as pendências e informa a falha em `Execution.Failed`. A próxima entrada pode iniciar outra operação. Evite repetir automaticamente comandos com efeitos externos.
 
 ---
 

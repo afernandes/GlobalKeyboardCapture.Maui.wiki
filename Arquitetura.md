@@ -1,4 +1,4 @@
-**MAUI 10 · [NuGet 2.0.0](https://www.nuget.org/packages/GlobalKeyboardCapture.Maui/2.0.0)** · [Instalação](https://github.com/afernandes/GlobalKeyboardCapture.Maui/wiki/Instalacao) · [Namespaces e tipos](https://github.com/afernandes/GlobalKeyboardCapture.Maui/wiki/API)
+**MAUI 10 · [NuGet 2.1.0](https://www.nuget.org/packages/GlobalKeyboardCapture.Maui/2.1.0)** · [Instalação](https://github.com/afernandes/GlobalKeyboardCapture.Maui/wiki/Instalacao) · [Namespaces e tipos](https://github.com/afernandes/GlobalKeyboardCapture.Maui/wiki/API)
 
 ## Da tecla física à ação
 
@@ -47,6 +47,10 @@ Implemente `IAsyncKeyHandler` com `ShouldHandle(KeyEventArgs)` e `ValueTask Hand
 Cada registro possui uma fila serial limitada por `AsyncQueueCapacity` (256 por padrão). Registros distintos podem executar em paralelo. Quando a fila está cheia, o evento mais novo é descartado. Suspensão, remoção e descarte solicitam cancelamento e eliminam pendências. O método `KeyHandlerService.DisposeAsync()` aguarda os workers, inclusive durante remoção concorrente. Nunca o aguarde dentro do próprio worker.
 
 Evite I/O bloqueante, reflexão, formatação e acesso direto à interface no callback. Para reservar a tecla e consultar uma API, decida no handler síncrono e encaminhe somente o comando necessário ao fluxo assíncrono do app.
+
+### Organização interna da 2.1
+
+O `HandlerRegistry` mantém a ordem dos registros. O `KeyboardEventPipeline` restaura janela, plataforma, dispositivo e foco entre handlers. O `PlatformViewRegistry` acompanha a validade das operações por janela. Os reconhecedores ficam em `Features/Barcode`, `Features/Hotkeys` e `Features/Sequences`. Os namespaces públicos permanecem os mesmos.
 
 ---
 

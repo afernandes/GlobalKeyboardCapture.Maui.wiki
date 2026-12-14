@@ -1,4 +1,4 @@
-**MAUI 10 · [NuGet 2.0.0](https://www.nuget.org/packages/GlobalKeyboardCapture.Maui/2.0.0)** · [Instalação](https://github.com/afernandes/GlobalKeyboardCapture.Maui/wiki/Instalacao) · [Namespaces e tipos](https://github.com/afernandes/GlobalKeyboardCapture.Maui/wiki/API)
+**MAUI 10 · [NuGet 2.1.0](https://www.nuget.org/packages/GlobalKeyboardCapture.Maui/2.1.0)** · [Instalação](https://github.com/afernandes/GlobalKeyboardCapture.Maui/wiki/Instalacao) · [Namespaces e tipos](https://github.com/afernandes/GlobalKeyboardCapture.Maui/wiki/API)
 
 ## Comandos em várias etapas
 
@@ -31,6 +31,10 @@ Ao trocar de contexto, chame `CancelPendingSequences()` para limpar progresso e 
 ### Troca de origem
 
 Uma sequência parcial pertence a uma única combinação de plataforma, janela, dispositivo e conexão. Mudar de origem limpa o progresso e avisa os observadores. Uma ação já reconhecida e agendada na UI permanece válida. Para manter avanços simultâneos, crie handlers separados com filtros de origem.
+
+### Sufixos compartilhados
+
+A sequência `A, B, A` ocorre duas vezes na entrada `A, B, A, B, A`. O último A da primeira ocorrência pode iniciar a seguinte, inclusive com `PreferLongest`.
 
 ---
 

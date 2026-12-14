@@ -1,4 +1,4 @@
-**MAUI 10 · [NuGet 2.0.0](https://www.nuget.org/packages/GlobalKeyboardCapture.Maui/2.0.0)** · [Instalação](https://github.com/afernandes/GlobalKeyboardCapture.Maui/wiki/Instalacao) · [Namespaces e tipos](https://github.com/afernandes/GlobalKeyboardCapture.Maui/wiki/API)
+**MAUI 10 · [NuGet 2.1.0](https://www.nuget.org/packages/GlobalKeyboardCapture.Maui/2.1.0)** · [Instalação](https://github.com/afernandes/GlobalKeyboardCapture.Maui/wiki/Instalacao) · [Namespaces e tipos](https://github.com/afernandes/GlobalKeyboardCapture.Maui/wiki/API)
 
 ## Receber uma etiqueta sem depender de um Entry
 
@@ -67,6 +67,10 @@ Cada perfil mantém buffers separados por plataforma, janela, dispositivo e cone
 ### Intervalos no Android
 
 Com o relógio padrão, a biblioteca usa o instante nativo de cada tecla para calcular a velocidade do leitor. Atrasos na fila da interface não devem ser confundidos com uma pausa na entrada. Em replay ou com relógio personalizado, o scanner usa o instante de processamento.
+
+### Temporização de delimitadores
+
+Com o delimitador `XYZ`, a entrada `XYAXYZ` contém o código `XYA`. O leitor recupera os tempos originais de X e Y quando identifica que A não completa o delimitador. Assim, o limite de tempo médio entre caracteres continua levando em conta pausas durante o prefixo.
 
 ---
 
