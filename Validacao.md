@@ -1,8 +1,10 @@
-**MAUI 10 · [NuGet 2.1.0](https://www.nuget.org/packages/GlobalKeyboardCapture.Maui/2.1.0)** · [Instalação](https://github.com/afernandes/GlobalKeyboardCapture.Maui/wiki/Instalacao) · [Namespaces e tipos](https://github.com/afernandes/GlobalKeyboardCapture.Maui/wiki/API)
+**MAUI 10 · [NuGet 2.2.0](https://www.nuget.org/packages/GlobalKeyboardCapture.Maui/2.2.0)** · [Instalação](https://github.com/afernandes/GlobalKeyboardCapture.Maui/wiki/Instalacao) · [Namespaces e tipos](https://github.com/afernandes/GlobalKeyboardCapture.Maui/wiki/API)
 
 ## Roteiro de aceitação no dispositivo
 
-Use o [app de diagnóstico](https://github.com/afernandes/GlobalKeyboardCapture.Maui/tree/v2.1.0/GlobalKeyboardCapture.Maui.Sample) como referência e repita no aplicativo consumidor em Release. Testes de mapas não exercitam firmware, foco nem a cadeia nativa de callbacks.
+Use o [app de diagnóstico](https://github.com/afernandes/GlobalKeyboardCapture.Maui/tree/v2.2.0/GlobalKeyboardCapture.Maui.Sample) como referência e repita no aplicativo consumidor em Release. Testes de mapas não exercitam firmware, foco nem a cadeia nativa de callbacks.
+
+Ative a exibição de entradas somente com dados sintéticos. Para comparar equipamentos, use a [matriz de homologação](https://github.com/afernandes/GlobalKeyboardCapture.Maui/blob/v2.2.0/docs/hardware-matrix.md).
 
 | Caso | Procedimento | Critério |
 |---|---|---|
@@ -20,7 +22,7 @@ Use o [app de diagnóstico](https://github.com/afernandes/GlobalKeyboardCapture.
 
 Anote commit ou pacote, build do SO, aparelho, conexão, layout, configuração de terminador, caso, esperado e observado. Separe **compilou**, **passou em teste automatizado** e **passou em dispositivo físico**. Marque como pendente o cenário sem equipamento.
 
-[Procedimento Android](https://github.com/afernandes/GlobalKeyboardCapture.Maui/blob/v2.1.0/docs/android-device-validation.md) · [Layouts Apple](https://github.com/afernandes/GlobalKeyboardCapture.Maui/blob/v2.1.0/docs/apple-layouts.md) · [Investigar falhas](https://github.com/afernandes/GlobalKeyboardCapture.Maui/wiki/Diagnostico)
+[Procedimento Android](https://github.com/afernandes/GlobalKeyboardCapture.Maui/blob/v2.2.0/docs/android-device-validation.md) · [Layouts Apple](https://github.com/afernandes/GlobalKeyboardCapture.Maui/blob/v2.2.0/docs/apple-layouts.md) · [Investigar falhas](https://github.com/afernandes/GlobalKeyboardCapture.Maui/wiki/Diagnostico)
 
 ### Testes de regressão no equipamento
 

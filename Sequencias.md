@@ -1,4 +1,4 @@
-**MAUI 10 · [NuGet 2.1.0](https://www.nuget.org/packages/GlobalKeyboardCapture.Maui/2.1.0)** · [Instalação](https://github.com/afernandes/GlobalKeyboardCapture.Maui/wiki/Instalacao) · [Namespaces e tipos](https://github.com/afernandes/GlobalKeyboardCapture.Maui/wiki/API)
+**MAUI 10 · [NuGet 2.2.0](https://www.nuget.org/packages/GlobalKeyboardCapture.Maui/2.2.0)** · [Instalação](https://github.com/afernandes/GlobalKeyboardCapture.Maui/wiki/Instalacao) · [Namespaces e tipos](https://github.com/afernandes/GlobalKeyboardCapture.Maui/wiki/API)
 
 ## Comandos em várias etapas
 

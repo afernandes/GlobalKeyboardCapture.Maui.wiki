@@ -2,19 +2,23 @@
 
 Use um teclado físico para acionar comandos sem manter o foco em um campo ou receba códigos de um leitor que emula teclado. A captura comum acompanha o aplicativo ativo. Para ativar um comando mesmo com outro aplicativo em primeiro plano, veja [atalhos do Windows](https://github.com/afernandes/GlobalKeyboardCapture.Maui/wiki/Atalhos).
 
-### Instale a versão 2.1.0
+### Instale a versão 2.2.0
 
 Para .NET MAUI 10 em Android, Windows, iOS ou Mac Catalyst, execute na pasta do aplicativo.
 
 ```sh
-dotnet add package GlobalKeyboardCapture.Maui --version 2.1.0
+dotnet add package GlobalKeyboardCapture.Maui --version 2.2.0
 ```
 
-[Configurar e testar F2](https://github.com/afernandes/GlobalKeyboardCapture.Maui/wiki/Instalacao) · [Pacote NuGet](https://www.nuget.org/packages/GlobalKeyboardCapture.Maui/2.1.0) · [Notas da versão](https://github.com/afernandes/GlobalKeyboardCapture.Maui/releases/tag/v2.1.0) · [Código da versão](https://github.com/afernandes/GlobalKeyboardCapture.Maui/tree/v2.1.0)
+[Configurar e testar F2](https://github.com/afernandes/GlobalKeyboardCapture.Maui/wiki/Instalacao) · [Pacote NuGet](https://www.nuget.org/packages/GlobalKeyboardCapture.Maui/2.2.0) · [Notas da versão](https://github.com/afernandes/GlobalKeyboardCapture.Maui/releases/tag/v2.2.0) · [Código da versão](https://github.com/afernandes/GlobalKeyboardCapture.Maui/tree/v2.2.0)
 
 Se o projeto ainda usa a [versão 1.0.2](https://www.nuget.org/packages/GlobalKeyboardCapture.Maui/1.0.2), consulte a [migração para MAUI 10](https://github.com/afernandes/GlobalKeyboardCapture.Maui/wiki/Migracao) antes de trocar o pacote.
 
-### O que mudou na 2.1.0
+### O que mudou na 2.2.0
+
+[Leia um código com prazo, processe uma fila e associe comandos à página](https://github.com/afernandes/GlobalKeyboardCapture.Maui/wiki/Captura-2-2). Para uma caixa de diálogo, use um escopo filho exclusivo limitado ao leitor selecionado. No exemplo de diagnóstico, os caracteres ficam ocultos por padrão.
+
+### Mudanças da 2.1.0
 
 O fechamento de uma janela invalida ações pendentes daquela janela. O scanner preserva o tempo original dos caracteres quando um delimitador não se completa. Para impedir que duas partes de uma leitura sejam concatenadas após digitação em um campo de senha, veja [como configurar a interrupção por foco](https://github.com/afernandes/GlobalKeyboardCapture.Maui/wiki/Fluxos#interrupção-por-foco).
 

@@ -6,6 +6,8 @@
 
 ### Integração · 2.x
 
+- [Leitura assíncrona, escopos e XAML](https://github.com/afernandes/GlobalKeyboardCapture.Maui/wiki/Captura-2-2)
+
 - [Receitas para aplicações comerciais](https://github.com/afernandes/GlobalKeyboardCapture.Maui/wiki/Fluxos)
 - [Atalhos e Windows global](https://github.com/afernandes/GlobalKeyboardCapture.Maui/wiki/Atalhos)
 - [Sequências de teclas](https://github.com/afernandes/GlobalKeyboardCapture.Maui/wiki/Sequencias)

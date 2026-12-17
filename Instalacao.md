@@ -2,24 +2,24 @@
 
 O exemplo mostra quantas vezes F2 foi acionada. Use um projeto MAUI com namespace `Demo`, ou ajuste o namespace da página. Escolha **uma** origem para a biblioteca.
 
-### A · NuGet 2.1.0
+### A · NuGet 2.2.0
 
-Use .NET MAUI 10 e o workload da plataforma escolhida. Execute na pasta do aplicativo e confira o [pacote](https://www.nuget.org/packages/GlobalKeyboardCapture.Maui/2.1.0) na lista de dependências.
+Use .NET MAUI 10 e o workload da plataforma escolhida. Execute na pasta do aplicativo e confira o [pacote](https://www.nuget.org/packages/GlobalKeyboardCapture.Maui/2.2.0) na lista de dependências.
 
 ```sh
-dotnet add package GlobalKeyboardCapture.Maui --version 2.1.0
+dotnet add package GlobalKeyboardCapture.Maui --version 2.2.0
 dotnet restore
 ```
 
 Para projetos legados, consulte a [página de migração](https://github.com/afernandes/GlobalKeyboardCapture.Maui/wiki/Migracao).
 
-### B · Código 2.1.0
+### B · Código 2.2.0
 
 Use MAUI 10 e o workload do destino. O repositório fixa o SDK 10.0.400 com atualização de patch. A partir da pasta do aplicativo, crie uma cópia irmã e referencie o projeto da biblioteca. Evite clonar dentro da pasta do app, onde os arquivos C# podem entrar duas vezes na compilação.
 
 ```sh
 git clone https://github.com/afernandes/GlobalKeyboardCapture.Maui.git ../keyboard-src
-git -C ../keyboard-src checkout --detach v2.1.0
+git -C ../keyboard-src checkout --detach v2.2.0
 dotnet add reference ../keyboard-src/GlobalKeyboardCapture.Maui/GlobalKeyboardCapture.Maui.csproj
 ```
 

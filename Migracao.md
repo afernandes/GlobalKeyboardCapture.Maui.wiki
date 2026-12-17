@@ -1,6 +1,6 @@
 ## Da 1.0.2 para a 2.x
 
-O [pacote 1.0.2](https://www.nuget.org/packages/GlobalKeyboardCapture.Maui/1.0.2) inclui binários .NET 8 e 9. A política de manutenção 1.x do projeto concentra-se em MAUI 8. Use a [tag v1.0.2](https://github.com/afernandes/GlobalKeyboardCapture.Maui/tree/v1.0.2) para reproduzir o pacote e a [revisão MAUI 10](https://github.com/afernandes/GlobalKeyboardCapture.Maui/tree/v2.1.0) para estudar a nova API.
+O [pacote 1.0.2](https://www.nuget.org/packages/GlobalKeyboardCapture.Maui/1.0.2) inclui binários .NET 8 e 9. A política de manutenção 1.x do projeto concentra-se em MAUI 8. Use a [tag v1.0.2](https://github.com/afernandes/GlobalKeyboardCapture.Maui/tree/v1.0.2) para reproduzir o pacote e a [revisão MAUI 10](https://github.com/afernandes/GlobalKeyboardCapture.Maui/tree/v2.2.0) para estudar a nova API.
 
 ### Se você permanece na 1.0.2
 
@@ -23,15 +23,19 @@ builder.Services.AddKeyboardHandling(options =>
 5. Troque `BarcodeScanned` por `ScanCompleted` quando precisar de metadados. Evite processar a mesma leitura nos dois eventos.
 6. Repita os testes de foco, repetição, teclado numérico, navegação e leitor no equipamento real. Para voltar à versão anterior, restaure também os destinos e as dependências do aplicativo.
 
-[Histórico de mudanças](https://github.com/afernandes/GlobalKeyboardCapture.Maui/blob/v2.1.0/CHANGELOG.md)
+[Histórico de mudanças](https://github.com/afernandes/GlobalKeyboardCapture.Maui/blob/v2.2.0/CHANGELOG.md)
 
-### Antes de ativar a captura na versão 2.1.0
+### Antes de ativar a captura na versão 2.2.0
 
-Instale o [pacote 2.1.0](https://www.nuget.org/packages/GlobalKeyboardCapture.Maui/2.1.0) no aplicativo MAUI 10. Confira `IsCapturing` após a conexão da janela. O diagnóstico omite conteúdo por padrão. Ao migrar operações em segundo plano, dimensione a fila serial limitada de cada registro e teste seu comportamento quando estiver cheia.
+Instale o [pacote 2.2.0](https://www.nuget.org/packages/GlobalKeyboardCapture.Maui/2.2.0) no aplicativo MAUI 10. Confira `IsCapturing` após a conexão da janela. O diagnóstico omite conteúdo por padrão. Ao migrar operações em segundo plano, dimensione a fila serial limitada de cada registro e teste seu comportamento quando estiver cheia.
 
 ### Atualização da 2.0.0 para 2.1.0
 
 Defina as opções e os perfis dentro de `AddKeyboardHandling`. O registro valida e copia a configuração. Alterações posteriores no objeto público não reconfiguram o serviço. A política de interrupção mantém o comportamento anterior por padrão. Verifique os fluxos que dependiam de executar ações depois de fechar uma janela.
+
+### Atualização da 2.1.0 para 2.2.0
+
+Mantenha o registro atual de serviços. Escolha entre os eventos do `BarcodeHandler` existente e as sessões de [leitura assíncrona](https://github.com/afernandes/GlobalKeyboardCapture.Maui/wiki/Captura-2-2) para cada fluxo. Usar os dois para confirmar o mesmo item pode duplicar a operação. Se adotar comandos XAML, remova o registro manual equivalente. Teste a troca de página e a abertura de diálogos com o leitor conectado.
 
 ---
 
