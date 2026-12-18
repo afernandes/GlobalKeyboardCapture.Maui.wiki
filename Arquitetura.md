@@ -1,4 +1,8 @@
-**MAUI 10 · [NuGet 2.2.0](https://www.nuget.org/packages/GlobalKeyboardCapture.Maui/2.2.0)** · [Instalação](https://github.com/afernandes/GlobalKeyboardCapture.Maui/wiki/Instalacao) · [Namespaces e tipos](https://github.com/afernandes/GlobalKeyboardCapture.Maui/wiki/API)
+**MAUI 10 · [NuGet 2.3.0](https://www.nuget.org/packages/GlobalKeyboardCapture.Maui/2.3.0)** · [Instalação](https://github.com/afernandes/GlobalKeyboardCapture.Maui/wiki/Instalacao) · [Namespaces e tipos](https://github.com/afernandes/GlobalKeyboardCapture.Maui/wiki/API)
+
+### Roteamento e reconhecimento
+
+ScopeRouter seleciona as rotas. InputInterruptionCoordinator coordena as interrupções e AsyncHandlerCoordinator acompanha a conclusão das filas. BarcodeRecognizer organiza os resultados por quadro e ScannerSelection cruza os filtros dos perfis e dos escopos. [Guia da versão 2.3.0](https://github.com/afernandes/GlobalKeyboardCapture.Maui/wiki/Captura-2-3).
 
 ## Da tecla física à ação
 

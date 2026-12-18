@@ -2,19 +2,25 @@
 
 Use um teclado físico para acionar comandos sem manter o foco em um campo ou receba códigos de um leitor que emula teclado. A captura comum acompanha o aplicativo ativo. Para ativar um comando mesmo com outro aplicativo em primeiro plano, veja [atalhos do Windows](https://github.com/afernandes/GlobalKeyboardCapture.Maui/wiki/Atalhos).
 
-### Instale a versão 2.2.0
+### Instale a versão 2.3.0
 
 Para .NET MAUI 10 em Android, Windows, iOS ou Mac Catalyst, execute na pasta do aplicativo.
 
 ```sh
-dotnet add package GlobalKeyboardCapture.Maui --version 2.2.0
+dotnet add package GlobalKeyboardCapture.Maui --version 2.3.0
 ```
 
-[Configurar e testar F2](https://github.com/afernandes/GlobalKeyboardCapture.Maui/wiki/Instalacao) · [Pacote NuGet](https://www.nuget.org/packages/GlobalKeyboardCapture.Maui/2.2.0) · [Notas da versão](https://github.com/afernandes/GlobalKeyboardCapture.Maui/releases/tag/v2.2.0) · [Código da versão](https://github.com/afernandes/GlobalKeyboardCapture.Maui/tree/v2.2.0)
+[Configurar e testar F2](https://github.com/afernandes/GlobalKeyboardCapture.Maui/wiki/Instalacao) · [Pacote NuGet](https://www.nuget.org/packages/GlobalKeyboardCapture.Maui/2.3.0) · [Notas da versão](https://github.com/afernandes/GlobalKeyboardCapture.Maui/releases/tag/v2.3.0) · [Código da versão](https://github.com/afernandes/GlobalKeyboardCapture.Maui/tree/v2.3.0)
 
 Se o projeto ainda usa a [versão 1.0.2](https://www.nuget.org/packages/GlobalKeyboardCapture.Maui/1.0.2), consulte a [migração para MAUI 10](https://github.com/afernandes/GlobalKeyboardCapture.Maui/wiki/Migracao) antes de trocar o pacote.
 
-### O que mudou na 2.2.0
+### O que mudou na 2.3.0
+
+[Configure atalhos por usuário, capture uma combinação e calibre um scanner](https://github.com/afernandes/GlobalKeyboardCapture.Maui/wiki/Captura-2-3). O exemplo permite trocar o comando de limpeza, restaurar os padrões e obter uma sugestão de timeout a partir de três leituras de teste.
+
+Antes de atualizar, confira a [migração de escopos e janelas](https://github.com/afernandes/GlobalKeyboardCapture.Maui/wiki/Migracao). No Windows e Android, cada página passa a receber seus atalhos na janela correspondente. Ao mudar uma rota exclusiva ou com propagação, o mecanismo descarta a entrada parcial das origens afetadas.
+
+### Recursos da 2.2.0
 
 [Leia um código com prazo, processe uma fila e associe comandos à página](https://github.com/afernandes/GlobalKeyboardCapture.Maui/wiki/Captura-2-2). Para uma caixa de diálogo, use um escopo filho exclusivo limitado ao leitor selecionado. No exemplo de diagnóstico, os caracteres ficam ocultos por padrão.
 

@@ -1,8 +1,8 @@
 ## Captura por tela, comandos e protocolos
 
-**2.2.0** · [Como limitar o leitor ao diálogo atual](https://github.com/afernandes/GlobalKeyboardCapture.Maui/wiki/Captura-2-2)
+**Desde a 2.2.0** · [Como limitar o leitor ao diálogo atual](https://github.com/afernandes/GlobalKeyboardCapture.Maui/wiki/Captura-2-2)
 
-Exemplos para o [pacote 2.2.0](https://www.nuget.org/packages/GlobalKeyboardCapture.Maui/2.2.0) em .NET MAUI 10. Configure o pipeline com `.UseKeyboardHandling()` e `.AddKeyboardHandling(...)`. Os exemplos usam os namespaces `GlobalKeyboardCapture.Maui.Configuration`, `GlobalKeyboardCapture.Maui.Core.Execution` e `GlobalKeyboardCapture.Maui.Handlers`.
+Exemplos para o [pacote 2.3.0](https://www.nuget.org/packages/GlobalKeyboardCapture.Maui/2.3.0) em .NET MAUI 10. Configure o pipeline com `.UseKeyboardHandling()` e `.AddKeyboardHandling(...)`. Os exemplos usam os namespaces `GlobalKeyboardCapture.Maui.Configuration`, `GlobalKeyboardCapture.Maui.Core.Execution` e `GlobalKeyboardCapture.Maui.Handlers`.
 
 ## Telas, foco e janelas
 

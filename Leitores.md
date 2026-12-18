@@ -1,6 +1,10 @@
-**MAUI 10 · [NuGet 2.2.0](https://www.nuget.org/packages/GlobalKeyboardCapture.Maui/2.2.0)** · [Instalação](https://github.com/afernandes/GlobalKeyboardCapture.Maui/wiki/Instalacao) · [Namespaces e tipos](https://github.com/afernandes/GlobalKeyboardCapture.Maui/wiki/API)
+**MAUI 10 · [NuGet 2.3.0](https://www.nuget.org/packages/GlobalKeyboardCapture.Maui/2.3.0)** · [Instalação](https://github.com/afernandes/GlobalKeyboardCapture.Maui/wiki/Instalacao) · [Namespaces e tipos](https://github.com/afernandes/GlobalKeyboardCapture.Maui/wiki/API)
 
-**2.2.0** · [Como usar ReadAsync e ReadAllAsync](https://github.com/afernandes/GlobalKeyboardCapture.Maui/wiki/Captura-2-2)
+### Calibração assistida
+
+Use o mesmo leitor e terminador durante a coleta. Se o resultado indicar InconsistentSamples, verifique as pausas, a origem e o prefixo configurado. Valide o perfil proposto em códigos de tamanhos diferentes. [Guia da versão 2.3.0](https://github.com/afernandes/GlobalKeyboardCapture.Maui/wiki/Captura-2-3).
+
+**Desde a 2.2.0** · [Como usar ReadAsync e ReadAllAsync](https://github.com/afernandes/GlobalKeyboardCapture.Maui/wiki/Captura-2-2)
 
 ## Receber uma etiqueta sem depender de um Entry
 
