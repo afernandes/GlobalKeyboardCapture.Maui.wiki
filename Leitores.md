@@ -1,8 +1,12 @@
-**MAUI 10 · [NuGet 2.3.0](https://www.nuget.org/packages/GlobalKeyboardCapture.Maui/2.3.0)** · [Instalação](https://github.com/afernandes/GlobalKeyboardCapture.Maui/wiki/Instalacao) · [Namespaces e tipos](https://github.com/afernandes/GlobalKeyboardCapture.Maui/wiki/API)
+**MAUI 10 · [NuGet 2.4.0](https://www.nuget.org/packages/GlobalKeyboardCapture.Maui/2.4.0)** · [Instalação](https://github.com/afernandes/GlobalKeyboardCapture.Maui/wiki/Instalacao) · [Namespaces e tipos](https://github.com/afernandes/GlobalKeyboardCapture.Maui/wiki/API)
+
+### Perfis que reconhecem a mesma entrada
+
+Se o dispositivo informar sua identidade, filtre os perfis pela origem. Para protocolos na mesma origem, ajuste `ScannerMatchPolicy` e confira `ProgressChanged`. [Guia da versão 2.4.0](https://github.com/afernandes/GlobalKeyboardCapture.Maui/wiki/Captura-2-4).
 
 ### Calibração assistida
 
-Use o mesmo leitor e terminador durante a coleta. Se o resultado indicar InconsistentSamples, verifique as pausas, a origem e o prefixo configurado. Valide o perfil proposto em códigos de tamanhos diferentes. [Guia da versão 2.3.0](https://github.com/afernandes/GlobalKeyboardCapture.Maui/wiki/Captura-2-3).
+Use o mesmo leitor e terminador durante a coleta. Se o resultado indicar InconsistentSamples, verifique as pausas, a origem e o prefixo configurado. Valide o perfil proposto em códigos de tamanhos diferentes.
 
 **Desde a 2.2.0** · [Como usar ReadAsync e ReadAllAsync](https://github.com/afernandes/GlobalKeyboardCapture.Maui/wiki/Captura-2-2)
 

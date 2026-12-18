@@ -1,8 +1,12 @@
-**MAUI 10 · [NuGet 2.3.0](https://www.nuget.org/packages/GlobalKeyboardCapture.Maui/2.3.0)** · [Instalação](https://github.com/afernandes/GlobalKeyboardCapture.Maui/wiki/Instalacao) · [Namespaces e tipos](https://github.com/afernandes/GlobalKeyboardCapture.Maui/wiki/API)
+**MAUI 10 · [NuGet 2.4.0](https://www.nuget.org/packages/GlobalKeyboardCapture.Maui/2.4.0)** · [Instalação](https://github.com/afernandes/GlobalKeyboardCapture.Maui/wiki/Instalacao) · [Namespaces e tipos](https://github.com/afernandes/GlobalKeyboardCapture.Maui/wiki/API)
+
+### Responsabilidades na 2.4.0
+
+`CaptureLifecycle` controla a associação e liberação de janelas. `KeyboardSourceId` distingue a janela, plataforma, dispositivo e conexão. `KeyboardFilterIntersection` combina filtros herdados. `TemporaryCaptureCoordinator` arbitra pedidos de gesto e calibração. `ScannerProfileArbitrator` resolve quadros concorrentes. [Guia da versão 2.4.0](https://github.com/afernandes/GlobalKeyboardCapture.Maui/wiki/Captura-2-4).
 
 ### Roteamento e reconhecimento
 
-ScopeRouter seleciona as rotas. InputInterruptionCoordinator coordena as interrupções e AsyncHandlerCoordinator acompanha a conclusão das filas. BarcodeRecognizer organiza os resultados por quadro e ScannerSelection cruza os filtros dos perfis e dos escopos. [Guia da versão 2.3.0](https://github.com/afernandes/GlobalKeyboardCapture.Maui/wiki/Captura-2-3).
+ScopeRouter seleciona as rotas. InputInterruptionCoordinator coordena as interrupções e AsyncHandlerCoordinator acompanha a conclusão das filas. BarcodeRecognizer organiza os resultados por quadro e ScannerSelection cruza os filtros dos perfis e dos escopos.
 
 ## Da tecla física à ação
 

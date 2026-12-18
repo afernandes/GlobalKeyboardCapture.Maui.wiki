@@ -1,8 +1,12 @@
-**MAUI 10 · [NuGet 2.3.0](https://www.nuget.org/packages/GlobalKeyboardCapture.Maui/2.3.0)** · [Instalação](https://github.com/afernandes/GlobalKeyboardCapture.Maui/wiki/Instalacao) · [Namespaces e tipos](https://github.com/afernandes/GlobalKeyboardCapture.Maui/wiki/API)
+**MAUI 10 · [NuGet 2.4.0](https://www.nuget.org/packages/GlobalKeyboardCapture.Maui/2.4.0)** · [Instalação](https://github.com/afernandes/GlobalKeyboardCapture.Maui/wiki/Instalacao) · [Namespaces e tipos](https://github.com/afernandes/GlobalKeyboardCapture.Maui/wiki/API)
+
+### Captura na versão 2.4.0
+
+Os pedidos de gesto e calibração podem coexistir quando os filtros são disjuntos. Selecione `RejectIfBusy` para exigir exclusividade ou `CancelPrevious` para substituir os pedidos sobrepostos. [Guia da versão 2.4.0](https://github.com/afernandes/GlobalKeyboardCapture.Maui/wiki/Captura-2-4).
 
 ### Isolamento por janela
 
-Em duas janelas Windows ou Android, teste o mesmo gesto em cada página visível. O modo Automatic deve acionar somente o comando local. No iOS e Mac Catalyst a fonte é compartilhada. [Guia da versão 2.3.0](https://github.com/afernandes/GlobalKeyboardCapture.Maui/wiki/Captura-2-3).
+Em duas janelas Windows ou Android, teste o mesmo gesto em cada página visível. O modo Automatic deve acionar somente o comando local. No iOS e Mac Catalyst a fonte é compartilhada.
 
 **Desde a 2.2.0** · [Como isolar um diálogo com CreateChildScope](https://github.com/afernandes/GlobalKeyboardCapture.Maui/wiki/Captura-2-2)
 

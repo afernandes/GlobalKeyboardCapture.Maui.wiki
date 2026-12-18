@@ -1,4 +1,8 @@
-**MAUI 10 · [NuGet 2.3.0](https://www.nuget.org/packages/GlobalKeyboardCapture.Maui/2.3.0)** · [Instalação](https://github.com/afernandes/GlobalKeyboardCapture.Maui/wiki/Instalacao) · [Namespaces e tipos](https://github.com/afernandes/GlobalKeyboardCapture.Maui/wiki/API)
+**MAUI 10 · [NuGet 2.4.0](https://www.nuget.org/packages/GlobalKeyboardCapture.Maui/2.4.0)** · [Instalação](https://github.com/afernandes/GlobalKeyboardCapture.Maui/wiki/Instalacao) · [Namespaces e tipos](https://github.com/afernandes/GlobalKeyboardCapture.Maui/wiki/API)
+
+### Captura na versão 2.4.0
+
+Injete `IKeyboardHealth` e consulte `GetSnapshot()`. Compare os contadores antes e depois de uma leitura. Uma rejeição de perfil pode ocorrer na mesma entrada que outro perfil aceitou. [Guia da versão 2.4.0](https://github.com/afernandes/GlobalKeyboardCapture.Maui/wiki/Captura-2-4).
 
 **Desde a 2.2.0** · [Como testar um atalho e exportar métricas](https://github.com/afernandes/GlobalKeyboardCapture.Maui/wiki/Captura-2-2)
 

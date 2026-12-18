@@ -1,8 +1,8 @@
-**MAUI 10 · [NuGet 2.3.0](https://www.nuget.org/packages/GlobalKeyboardCapture.Maui/2.3.0)** · [Instalação](https://github.com/afernandes/GlobalKeyboardCapture.Maui/wiki/Instalacao) · [Namespaces e tipos](https://github.com/afernandes/GlobalKeyboardCapture.Maui/wiki/API)
+**MAUI 10 · [NuGet 2.4.0](https://www.nuget.org/packages/GlobalKeyboardCapture.Maui/2.4.0)** · [Instalação](https://github.com/afernandes/GlobalKeyboardCapture.Maui/wiki/Instalacao) · [Namespaces e tipos](https://github.com/afernandes/GlobalKeyboardCapture.Maui/wiki/API)
 
 ### Personalização por usuário
 
-Associe o comando a um ShortcutId estável. Para restaurar o perfil de um usuário, aplique suas preferências com TryImport e trate conflitos antes de salvar alterações. [Guia da versão 2.3.0](https://github.com/afernandes/GlobalKeyboardCapture.Maui/wiki/Captura-2-3).
+Associe o comando a um ShortcutId estável. Para trocar de usuário, use `IKeyboardShortcutProfiles.TryActivate`. Se houver conflitos, confira `Issues`. Use `TryImport` apenas para uma atualização parcial. [Guia da versão 2.4.0](https://github.com/afernandes/GlobalKeyboardCapture.Maui/wiki/Captura-2-4).
 
 **Desde a 2.2.0** · [Como vincular comandos diretamente no XAML](https://github.com/afernandes/GlobalKeyboardCapture.Maui/wiki/Captura-2-2)
 
