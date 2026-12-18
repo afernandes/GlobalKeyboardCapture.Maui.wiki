@@ -6,6 +6,8 @@
 
 ### Integração · 2.x
 
+- [GTIN, sequências e perfis JSON na 2.5.0](https://github.com/afernandes/GlobalKeyboardCapture.Maui/wiki/Captura-2-5)
+
 - [Perfis de usuário, arbitragem e saúde na 2.4.0](https://github.com/afernandes/GlobalKeyboardCapture.Maui/wiki/Captura-2-4)
 
 - [Atalhos e calibração na 2.3.0](https://github.com/afernandes/GlobalKeyboardCapture.Maui/wiki/Captura-2-3)

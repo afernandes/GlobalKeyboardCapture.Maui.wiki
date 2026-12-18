@@ -1,6 +1,6 @@
-**MAUI 10 · [NuGet 2.4.0](https://www.nuget.org/packages/GlobalKeyboardCapture.Maui/2.4.0)** · [Instalação](https://github.com/afernandes/GlobalKeyboardCapture.Maui/wiki/Instalacao) · [Namespaces e tipos](https://github.com/afernandes/GlobalKeyboardCapture.Maui/wiki/API)
+**MAUI 10 · [NuGet 2.5.0](https://www.nuget.org/packages/GlobalKeyboardCapture.Maui/2.5.0)** · [Instalação](https://github.com/afernandes/GlobalKeyboardCapture.Maui/wiki/Instalacao) · [Namespaces e tipos](https://github.com/afernandes/GlobalKeyboardCapture.Maui/wiki/API)
 
-### Captura na versão 2.4.0
+### Captura na versão 2.5.0
 
 Os pedidos de gesto e calibração podem coexistir quando os filtros são disjuntos. Selecione `RejectIfBusy` para exigir exclusividade ou `CancelPrevious` para substituir os pedidos sobrepostos. [Guia da versão 2.4.0](https://github.com/afernandes/GlobalKeyboardCapture.Maui/wiki/Captura-2-4).
 

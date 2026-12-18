@@ -1,4 +1,10 @@
-**MAUI 10 · [NuGet 2.4.0](https://www.nuget.org/packages/GlobalKeyboardCapture.Maui/2.4.0)** · [Instalação](https://github.com/afernandes/GlobalKeyboardCapture.Maui/wiki/Instalacao) · [Namespaces e tipos](https://github.com/afernandes/GlobalKeyboardCapture.Maui/wiki/API)
+**MAUI 10 · [NuGet 2.5.0](https://www.nuget.org/packages/GlobalKeyboardCapture.Maui/2.5.0)** · [Instalação](https://github.com/afernandes/GlobalKeyboardCapture.Maui/wiki/Instalacao) · [Namespaces e tipos](https://github.com/afernandes/GlobalKeyboardCapture.Maui/wiki/API)
+
+### Responsabilidades na 2.5.0
+
+`RegistrationCoordinator` administra registros e filas. O despacho e a inspeção compartilham `KeyboardRoutingPlan`. O catálogo consulta `KeyboardBindingIndex` e atualiza o índice quando os atalhos ou sequências mudam. O scanner e o reconhecimento de sequências usam `InputSessionRegistry` para limitar o número de origens ativas.
+
+[Comportamento e exemplos da 2.5.0](https://github.com/afernandes/GlobalKeyboardCapture.Maui/wiki/Captura-2-5)
 
 ### Responsabilidades na 2.4.0
 
