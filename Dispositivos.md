@@ -1,4 +1,8 @@
-**MAUI 10 · [NuGet 2.5.0](https://www.nuget.org/packages/GlobalKeyboardCapture.Maui/2.5.0)** · [Instalação](https://github.com/afernandes/GlobalKeyboardCapture.Maui/wiki/Instalacao) · [Namespaces e tipos](https://github.com/afernandes/GlobalKeyboardCapture.Maui/wiki/API)
+**MAUI 10 · [NuGet 2.6.0](https://www.nuget.org/packages/GlobalKeyboardCapture.Maui/2.6.0)** · [Instalação](https://github.com/afernandes/GlobalKeyboardCapture.Maui/wiki/Instalacao) · [Namespaces e tipos](https://github.com/afernandes/GlobalKeyboardCapture.Maui/wiki/API)
+
+### Recursos da versão 2.6.0
+
+Com `AllowMatchingDescriptor`, o ID selecionado permanece prioritário até a desconexão. Trate `AmbiguousDevice` solicitando uma nova seleção. [Exemplos e limites](https://github.com/afernandes/GlobalKeyboardCapture.Maui/wiki/Captura-2-6)
 
 ### Recursos da versão 2.5.0
 
@@ -37,7 +41,7 @@ GCKeyboard → consulta ao cache → caractere traduzido ou mapa US
 
 Compartilhe uma instância de `KeyboardLayoutTranslationCache` entre o coletor UIKit e `options.KeyboardLayoutTranslator`. O coletor chama `SetTranslation` e não deve emitir um segundo evento. Limpe o cache com `Clear()` ao mudar de layout. Se o responder não observar a posição ou a tradução não representar um único caractere válido, o mapa padrão continua em uso.
 
-Compare a mesma posição com e sem Shift em dois layouts. Confira código nativo, símbolo e quantidade de eventos. Veja a [integração Apple do sample](https://github.com/afernandes/GlobalKeyboardCapture.Maui/blob/v2.5.0/docs/apple-layouts.md).
+Compare a mesma posição com e sem Shift em dois layouts. Confira código nativo, símbolo e quantidade de eventos. Veja a [integração Apple do sample](https://github.com/afernandes/GlobalKeyboardCapture.Maui/blob/v2.6.0/docs/apple-layouts.md).
 
 ### Acompanhar reconexões
 

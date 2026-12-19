@@ -1,4 +1,8 @@
-**MAUI 10 · [NuGet 2.5.0](https://www.nuget.org/packages/GlobalKeyboardCapture.Maui/2.5.0)** · [Instalação](https://github.com/afernandes/GlobalKeyboardCapture.Maui/wiki/Instalacao) · [Namespaces e tipos](https://github.com/afernandes/GlobalKeyboardCapture.Maui/wiki/API)
+**MAUI 10 · [NuGet 2.6.0](https://www.nuget.org/packages/GlobalKeyboardCapture.Maui/2.6.0)** · [Instalação](https://github.com/afernandes/GlobalKeyboardCapture.Maui/wiki/Instalacao) · [Namespaces e tipos](https://github.com/afernandes/GlobalKeyboardCapture.Maui/wiki/API)
+
+### Recursos da versão 2.6.0
+
+Consulte `GetProgress()` para ver apenas as origens ativas. Uma ação adiada conserva a janela e o dispositivo do prefixo. [Exemplos e limites](https://github.com/afernandes/GlobalKeyboardCapture.Maui/wiki/Captura-2-6)
 
 ### Recursos da versão 2.5.0
 
@@ -34,7 +38,7 @@ Ao trocar de contexto, chame `CancelPendingSequences()` para limpar progresso e 
 
 ### Troca de origem
 
-Uma sequência parcial pertence a uma única combinação de plataforma, janela, dispositivo e conexão. Mudar de origem limpa o progresso e avisa os observadores. Uma ação já reconhecida e agendada na UI permanece válida. Para manter avanços simultâneos, crie handlers separados com filtros de origem.
+No modo padrão, a sequência parcial pertence a uma combinação de plataforma, janela, dispositivo e conexão. Mudar de origem limpa o progresso e avisa os observadores. Para avanços simultâneos, configure `SequenceIsolationMode.PerSource`, `PerWindow` ou `PerDevice`. Se a janela original fechar ou o escopo do prefixo for desativado, a ação adiada pode ser cancelada antes de iniciar.
 
 ### Sufixos compartilhados
 

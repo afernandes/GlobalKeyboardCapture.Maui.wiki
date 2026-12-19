@@ -1,10 +1,12 @@
-**MAUI 10 · [NuGet 2.5.0](https://www.nuget.org/packages/GlobalKeyboardCapture.Maui/2.5.0)** · [Instalação](https://github.com/afernandes/GlobalKeyboardCapture.Maui/wiki/Instalacao) · [Namespaces e tipos](https://github.com/afernandes/GlobalKeyboardCapture.Maui/wiki/API)
+**MAUI 10 · [NuGet 2.6.0](https://www.nuget.org/packages/GlobalKeyboardCapture.Maui/2.6.0)** · [Instalação](https://github.com/afernandes/GlobalKeyboardCapture.Maui/wiki/Instalacao) · [Namespaces e tipos](https://github.com/afernandes/GlobalKeyboardCapture.Maui/wiki/API)
 
-### Responsabilidades na 2.5.0
+### Responsabilidades na 2.6.0
 
 `RegistrationCoordinator` administra registros e filas. O despacho e a inspeção compartilham `KeyboardRoutingPlan`. O catálogo consulta `KeyboardBindingIndex` e atualiza o índice quando os atalhos ou sequências mudam. O scanner e o reconhecimento de sequências usam `InputSessionRegistry` para limitar o número de origens ativas.
 
-[Comportamento e exemplos da 2.5.0](https://github.com/afernandes/GlobalKeyboardCapture.Maui/wiki/Captura-2-5)
+O serviço delega as consultas a `KeyboardCatalogQueries`. As sessões de sequência compartilham uma definição por registro e criam estado de progresso quando o gesto inicial corresponde. A execução passa por `SequenceActionDispatcher`, que confere a validade da ação antes de chamar o comando.
+
+[Comportamento e exemplos da 2.6.0](https://github.com/afernandes/GlobalKeyboardCapture.Maui/wiki/Captura-2-6) · [Comportamento e exemplos da 2.5.0](https://github.com/afernandes/GlobalKeyboardCapture.Maui/wiki/Captura-2-5)
 
 ### Responsabilidades na 2.4.0
 

@@ -1,10 +1,14 @@
 ## Da 1.0.2 para a 2.x
 
+### Atualização da 2.5.0 para 2.6.0
+
+A configuração do MAUI permanece igual. O padrão continua consumindo a extensão inválida e limitando o histórico de duplicatas à sessão. Se você contabiliza falhas por leitura, use `FrameRejected`. Mantenha `ScanRejected` para diagnóstico de candidatos. Consulte o [guia da 2.6.0](https://github.com/afernandes/GlobalKeyboardCapture.Maui/wiki/Captura-2-6).
+
 ### Atualização da 2.4.0 para 2.5.0
 
 As transformações e a validação de formato são opcionais. As repetições seguem permitidas. Revise os casos que dependiam do descarte de caracteres após um delimitador ambíguo e confira os atalhos salvos antes de ativar um perfil. [Guia da versão 2.5.0](https://github.com/afernandes/GlobalKeyboardCapture.Maui/wiki/Captura-2-5)
 
-O [pacote 1.0.2](https://www.nuget.org/packages/GlobalKeyboardCapture.Maui/1.0.2) inclui binários .NET 8 e 9. A política de manutenção 1.x do projeto concentra-se em MAUI 8. Use a [tag v1.0.2](https://github.com/afernandes/GlobalKeyboardCapture.Maui/tree/v1.0.2) para reproduzir o pacote e a [revisão MAUI 10](https://github.com/afernandes/GlobalKeyboardCapture.Maui/tree/v2.5.0) para estudar a nova API.
+O [pacote 1.0.2](https://www.nuget.org/packages/GlobalKeyboardCapture.Maui/1.0.2) inclui binários .NET 8 e 9. A política de manutenção 1.x do projeto concentra-se em MAUI 8. Use a [tag v1.0.2](https://github.com/afernandes/GlobalKeyboardCapture.Maui/tree/v1.0.2) para reproduzir o pacote e a [revisão MAUI 10](https://github.com/afernandes/GlobalKeyboardCapture.Maui/tree/v2.6.0) para estudar a nova API.
 
 ### Se você permanece na 1.0.2
 
@@ -27,11 +31,11 @@ builder.Services.AddKeyboardHandling(options =>
 5. Troque `BarcodeScanned` por `ScanCompleted` quando precisar de metadados. Evite processar a mesma leitura nos dois eventos.
 6. Repita os testes de foco, repetição, teclado numérico, navegação e leitor no equipamento real. Para voltar à versão anterior, restaure também os destinos e as dependências do aplicativo.
 
-[Histórico de mudanças](https://github.com/afernandes/GlobalKeyboardCapture.Maui/blob/v2.5.0/CHANGELOG.md)
+[Histórico de mudanças](https://github.com/afernandes/GlobalKeyboardCapture.Maui/blob/v2.6.0/CHANGELOG.md)
 
-### Antes de ativar a captura na versão 2.5.0
+### Antes de ativar a captura na versão 2.6.0
 
-Instale o [pacote 2.5.0](https://www.nuget.org/packages/GlobalKeyboardCapture.Maui/2.5.0) no aplicativo MAUI 10. Confira `IsCapturing` após a conexão da janela. O diagnóstico omite conteúdo por padrão. Ao migrar operações em segundo plano, dimensione a fila serial limitada de cada registro e teste seu comportamento quando estiver cheia.
+Instale o [pacote 2.6.0](https://www.nuget.org/packages/GlobalKeyboardCapture.Maui/2.6.0) no aplicativo MAUI 10. Confira `IsCapturing` após a conexão da janela. O diagnóstico omite conteúdo por padrão. Ao migrar operações em segundo plano, dimensione a fila serial limitada de cada registro e teste seu comportamento quando estiver cheia.
 
 ### Atualização da 2.0.0 para 2.1.0
 

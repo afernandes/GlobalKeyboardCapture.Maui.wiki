@@ -1,10 +1,14 @@
-**MAUI 10 · [NuGet 2.5.0](https://www.nuget.org/packages/GlobalKeyboardCapture.Maui/2.5.0)** · [Instalação](https://github.com/afernandes/GlobalKeyboardCapture.Maui/wiki/Instalacao) · [Namespaces e tipos](https://github.com/afernandes/GlobalKeyboardCapture.Maui/wiki/API)
+**MAUI 10 · [NuGet 2.6.0](https://www.nuget.org/packages/GlobalKeyboardCapture.Maui/2.6.0)** · [Instalação](https://github.com/afernandes/GlobalKeyboardCapture.Maui/wiki/Instalacao) · [Namespaces e tipos](https://github.com/afernandes/GlobalKeyboardCapture.Maui/wiki/API)
+
+### Recursos da versão 2.6.0
+
+Use `GetConflictSummary()` para obter totais e `FindConflicts` para exibir uma página. `IncludeSharedPrefixes` acrescenta as sequências irmãs. [Exemplos e limites](https://github.com/afernandes/GlobalKeyboardCapture.Maui/wiki/Captura-2-6)
 
 ### Recursos da versão 2.5.0
 
 Consulte `IKeyboardRouting.Explain` para distinguir filtros de origem, foco excluído e escopo inativo. Consulte `IKeyboardHealthDetails.GetDetailedSnapshot()` para separar rejeições por motivo. [Guia da versão 2.5.0](https://github.com/afernandes/GlobalKeyboardCapture.Maui/wiki/Captura-2-5)
 
-### Captura na versão 2.5.0
+### Captura na versão 2.6.0
 
 Injete `IKeyboardHealth` e consulte `GetSnapshot()`. Compare os contadores antes e depois de uma leitura. Uma rejeição de perfil pode ocorrer na mesma entrada que outro perfil aceitou. [Guia da versão 2.4.0](https://github.com/afernandes/GlobalKeyboardCapture.Maui/wiki/Captura-2-4).
 
